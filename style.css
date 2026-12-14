@@ -47,3 +47,14 @@
 .reader-top.reader-text-only { grid-template-columns:1fr; }
 .story-card .thumb img { height:100%; }
 @media(max-width:700px){ .guardian-home { display:grid; grid-template-columns:1fr; gap:24px; } }
+
+/* Editorial thumbnails: real artwork where supplied, labeled topic tiles otherwise. */
+.tattler-thumb{display:block;width:min(100%,23rem);margin:0 0 1rem;border-radius:.75rem;overflow:hidden;border:1px solid var(--line);background:#151e31}
+.tattler-thumb img{display:block;width:100%;height:auto}
+.archive-tile{display:flex;width:100%;height:100%;min-height:0;flex-direction:column;align-items:center;justify-content:center;gap:.38rem;padding:.7rem .5rem;box-sizing:border-box;overflow:hidden;border-radius:inherit;color:#fff;background:radial-gradient(ellipse at 20% 15%,var(--tile-color),#10192b 78%);text-align:center}
+.tile-mark{color:#fbd68a;font-size:clamp(1.1rem,2.8vw,1.65rem);line-height:1}
+.tile-name{font-size:clamp(.85rem,2vw,1.1rem);line-height:1.18;font-weight:750;overflow-wrap:anywhere}
+.tile-note{color:#e3e9f4;font-size:.75rem;line-height:1.2}
+.guardian-feature-art{width:100%;padding:0;border:0}
+.guardian-series-art{display:block;padding:0;width:100%;height:5.5rem;margin:0 0 .9rem;border:0;border-radius:.5rem}
+.tattler-thumb:focus-visible,.guardian-series-art:focus-visible,.guardian-feature-art:focus-visible,.story-card .thumb:focus-visible{outline:3px solid #fbd68a;outline-offset:3px}

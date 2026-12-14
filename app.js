@@ -14,7 +14,10 @@ let posts=[],state={view:'topic',group:'',order:'newest',availability:'all',q:''
 const pageSize=20;
 function dateLabel(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
 function excerpt(p){const t=p.summary||'';return t.length>155?t.slice(0,152).replace(/\s+\S*$/,'')+'…':t;}
-function card(p){return `<article class="story-card">${articleImage(p)?`<button class="thumb swirl" data-story="${p.i}" aria-label="Open ${esc(p.title)}"><img loading="lazy" src="${esc(articleImage(p))}" alt="${esc(articleAlt(p))}"></button>`:''}<div class="story-info"><span class="story-meta">${dateLabel(p.date)}${p.status==='L'?' · Members only':''}</span><h3><button data-story="${p.i}">${esc(p.title)}</button></h3>${p.status==='P'&&p.summary?`<p>${esc(excerpt(p))}</p>`:''}</div></article>`;}
+const thumbStyles=['#452f54','#224356','#433921','#1d4750','#4a313a','#44462b'];
+function tile(label,note){const n=[...label].reduce((sum,c)=>sum+c.codePointAt(0),0)%thumbStyles.length;return `<span class="archive-tile" style="--tile-color:${thumbStyles[n]}" ${note?'':'aria-hidden="true"'}><span class="tile-mark" aria-hidden="true">❖</span><span class="tile-name" aria-hidden="true">${esc(label)}</span>${note?'<span class="tile-note">No original image available</span>':''}</span>`;}
+function thumb(p,cls){const src=articleImage(p);return `<button class="${cls}" data-story="${p.i}" aria-label="Open ${esc(p.title)}" ${src?'':'aria-description="No original image available"'}>${src?`<img loading="lazy" src="${esc(src)}" alt="${esc(articleAlt(p))}">`:tile(p.group,true)}</button>`;}
+function card(p){return `<article class="story-card">${thumb(p,'thumb swirl')}<div class="story-info"><span class="story-meta">${dateLabel(p.date)}${p.status==='L'?' · Members only':''}</span><h3><button data-story="${p.i}">${esc(p.title)}</button></h3>${p.status==='P'&&p.summary?`<p>${esc(excerpt(p))}</p>`:''}</div></article>`;}
 function selectSeries(name){state.group=name;state.q='';state.page=1;state.order='oldest';state.availability='all';$('#group').value=name;$('#search').value='';$('#order').value='oldest';$('#availability').value='all';render();$('#archive').scrollIntoView({behavior:motionPaused()?'instant':'smooth'});}
 function filtered(){let a=posts.filter(p=>(!state.group||p.group===state.group)&&(state.availability==='all'||(state.availability==='public'?p.status==='P':p.status==='L'))&&(!state.q||`${p.title} ${p.group} ${p.summary}`.toLowerCase().includes(state.q.toLowerCase())));a.sort((a,b)=>{const diff=a.date.localeCompare(b.date);return (state.order==='oldest'?diff:-diff)||a.i-b.i;});if(state.view==='topic'&&!state.group)a.sort((a,b)=>groupOrder.indexOf(a.group)-groupOrder.indexOf(b.group));return a;}
 function saveLocation(){const p=new URLSearchParams({view:state.view,order:state.order});if(state.group)p.set('series',state.group);if(state.q)p.set('q',state.q);if(state.availability!=='all')p.set('availability',state.availability);if(state.page>1)p.set('page',state.page);history.replaceState(null,'',`#archive?${p}`);}
@@ -53,7 +56,7 @@ const featuredIds=[4,24,90,149,196];
 function guardianFeature(p){
  const label=esc(p.featureLabel);
  return `<article class="guardian-feature-card">
- ${articleImage(p)?`<button class="guardian-feature-art" data-story="${p.i}" aria-label="Open ${esc(p.title)}"><img src="${esc(articleImage(p))}" alt="${esc(articleAlt(p))}" width="480" height="300" loading="lazy"></button>`:''}
+ ${thumb(p,'guardian-feature-art')}
  <div class="guardian-feature-copy"><p class="guardian-feature-label">${label}</p><h3><button data-story="${p.i}">${esc(p.title)}</button></h3>
  <p>${esc(p.summary)}</p>
  <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a></div>
@@ -61,7 +64,7 @@ function guardianFeature(p){
 }
 fetch('catalogue.json?v=5').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
- $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><h3><button data-series="${esc(name)}">${esc(name)}</button></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
+ $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><button class="guardian-series-art" data-series="${esc(name)}" aria-label="Browse ${esc(name)}">${tile(name,false)}</button><h3><button data-series="${esc(name)}">${esc(name)}</button></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');
  const part=location.hash.split('?')[1];if(part){const q=new URLSearchParams(part);state.view=q.get('view')==='date'?'date':'topic';state.order=q.get('order')==='oldest'?'oldest':'newest';state.group=groupOrder.includes(q.get('series'))?q.get('series'):'';state.q=q.get('q')||'';state.availability=['all','public','locked'].includes(q.get('availability'))?q.get('availability'):'all';state.page=Math.max(1,Number(q.get('page'))||1);}
  $('#search').value=state.q;$('#group').value=state.group;$('#order').value=state.order;$('#availability').value=state.availability;
