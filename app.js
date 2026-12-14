@@ -69,5 +69,5 @@ fetch('catalogue.json?v=5').then(r=>{if(!r.ok)throw Error('Archive failed to loa
  const part=location.hash.split('?')[1];if(part){const q=new URLSearchParams(part);state.view=q.get('view')==='date'?'date':'topic';state.order=q.get('order')==='oldest'?'oldest':'newest';state.group=groupOrder.includes(q.get('series'))?q.get('series'):'';state.q=q.get('q')||'';state.availability=['all','public','locked'].includes(q.get('availability'))?q.get('availability'):'all';state.page=Math.max(1,Number(q.get('page'))||1);}
  $('#search').value=state.q;$('#group').value=state.group;$('#order').value=state.order;$('#availability').value=state.availability;
  // Do not replace the initial top-of-page location during first rendering.
- const initialHash=location.hash;render();if(!initialHash)history.replaceState(null,'',location.pathname+location.search);
+ const initialHash=location.hash;render();if(!initialHash.startsWith('#archive?'))history.replaceState(null,'',location.pathname+location.search+initialHash);
 }).catch(()=>{$('#catalogue').innerHTML='<div class="empty">The archive could not load. Please refresh the page.</div>';});
