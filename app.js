@@ -67,7 +67,7 @@ function guardianFeature(p){
  <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a></div>
  </article>`;
 }
-fetch('catalogue.json?v=5').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
+fetch('catalogue.json?v=10').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
  $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><a class="guardian-series-art" href="${esc(seriesPath(name))}" data-series="${esc(name)}" aria-label="Browse ${esc(name)}">${seriesImages[name]?`<img src="${esc(seriesImages[name].src)}" alt="${esc(seriesImages[name].alt)}" loading="lazy">`:tile(name,false)}</a>${seriesImages[name]?`<p class="series-art-credit">${esc(seriesImages[name].credit)}</p>`:''}<h3><a href="${esc(seriesPath(name))}" data-series="${esc(name)}">${esc(name)}</a></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');

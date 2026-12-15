@@ -1173,8 +1173,14 @@
     "group": "Personal essays & compassion",
     "url": "https://www.patreon.com/alightallitsown/posts/heart-remover-115647333",
     "summary": "A chance meeting, a dog and a cracked phone lead the narrator to reconsider how quickly he judges a stranger.",
-    "originalImages": [],
-    "featureLabel": "Desert encounter"
+    "originalImages": [
+      {
+        "src": "assets/article-090-01.webp",
+        "alt": "Pink heart-shaped Valentine balloon lying on rocky desert ground, as pictured in Jaye’s original post"
+      }
+    ],
+    "featureLabel": "Desert encounter",
+    "originalImage": "assets/article-090-01.webp"
   },
   {
     "i": 91,
