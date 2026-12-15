@@ -14,6 +14,34 @@ const seriesImages={
 };
 const oldestFirst=(a,b)=>a.date.localeCompare(b.date)||a.i-b.i;
 const seriesPath=name=>'#archive?'+new URLSearchParams({view:'topic',series:name,order:'oldest'});
+const seriesThemes={
+ 'Poof Dirt Curse':{className:'poof',label:'FICTION SERIES'},
+ 'Fallen Angel ICU':{className:'fallen',label:'SERIES & ADDENDA'},
+ 'Excarnation Destination':{className:'excarnation',label:'ORIGINAL & RETURNS'},
+ 'California Portraitures':{className:'portraits',label:'THREE PORTRAITS'}
+};
+function seriesCard(name,info){
+ const entries=posts.filter(p=>p.group===name).sort(oldestFirst);
+ const seriesArt=seriesImages[name];
+ const theme=seriesThemes[name], url=seriesPath(name);
+ const strip=name==='Poof Dirt Curse'?'The '+name:name;
+ const rows=entries.slice(0,3).map((p,i)=>{
+  const rest=p.title.startsWith(strip)?p.title.slice(strip.length).replace(/^[:\s]+/,''):'';
+  const title=rest||(p.title===strip?'Opening entry':p.title);
+  const cardUrl=url+'&story='+encodeURIComponent(p.i);
+  return `<li><a href="${esc(cardUrl)}" aria-label="${esc(p.title+(p.status==='L'?' (members only)':''))}"><span>${esc(title)}</span>${p.status==='L'?'<small>Members only</small>':''}</a></li>`;
+ }).join('');
+ return `<article class="series-card guardian-series-card shelf-card shelf-${theme.className}">
+  <div class="shelf-header">
+   <div><p class="shelf-kicker">${theme.label}<span>${entries.length} entries</span></p>
+   <h3><a href="${esc(url)}" data-series="${esc(name)}">${esc(name)}</a></h3>
+   <p class="shelf-detail">${esc(info.detail)}</p></div>
+   ${seriesArt?`<a class="shelf-photo" href="${esc(url)}" data-series="${esc(name)}" aria-label="Browse ${esc(name)}"><img src="${esc(seriesArt.src)}" alt="${esc(seriesArt.alt)}" width="320" height="240" loading="lazy"><span class="shelf-credit">${esc(seriesArt.credit)}</span></a>`:''}
+  </div>
+  <div class="shelf-index"><p class="shelf-index-label">Start here</p><ol>${rows}</ol></div>
+  <a class="shelf-cta" href="${esc(url)}" data-series="${esc(name)}">Browse in reading order <span aria-hidden="true">→</span></a>
+ </article>`;
+}
 const groupOrder=[...Object.keys(series),'Desert, wildlife & travel','Art, books & music','Journals & encounters','Personal essays & compassion','Standalone fiction & satire','AI & creative technology','Faith, dreams & spiritual criticism','Politics, media & social commentary'];
 let posts=[],state={view:'topic',group:'',order:'newest',availability:'all',q:'',page:1},currentList=[],readerId=null,readerQueue=[],lastTrigger=null;
 const pageSize=20;
@@ -69,12 +97,12 @@ function guardianFeature(p){
 }
 fetch('catalogue.json?v=10').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
- $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><a class="guardian-series-art" href="${esc(seriesPath(name))}" data-series="${esc(name)}" aria-label="Browse ${esc(name)}">${seriesImages[name]?`<img src="${esc(seriesImages[name].src)}" alt="${esc(seriesImages[name].alt)}" loading="lazy">`:tile(name,false)}</a>${seriesImages[name]?`<p class="series-art-credit">${esc(seriesImages[name].credit)}</p>`:''}<h3><a href="${esc(seriesPath(name))}" data-series="${esc(name)}">${esc(name)}</a></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
+ $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>seriesCard(name,s)).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');
  function applyLocation(){const part=location.hash.startsWith('#archive?')?location.hash.split('?')[1]:null;if(part){const q=new URLSearchParams(part);state.view=q.get('view')==='date'?'date':'topic';state.group=groupOrder.includes(q.get('series'))?q.get('series'):'';state.order=q.has('order')?(q.get('order')==='oldest'?'oldest':'newest'):(series[state.group]?'oldest':'newest');state.q=q.get('q')||'';state.availability=['all','public','locked'].includes(q.get('availability'))?q.get('availability'):'all';state.page=Math.max(1,Number(q.get('page'))||1);}
  $('#search').value=state.q;$('#group').value=state.group;$('#order').value=state.order;$('#availability').value=state.availability;
  // Do not replace the initial top-of-page location during first rendering.
- const initialHash=location.hash;render();if(!initialHash.startsWith('#archive?'))history.replaceState(null,'',location.pathname+location.search+initialHash);
+ const initialHash=location.hash;render();const story=part?new URLSearchParams(part).get('story'):null;if(story!==null&&/^[0-9]+$/.test(story)&&currentList.some(p=>p.i===Number(story))){history.replaceState(null,'',initialHash);openStory(Number(story),document.activeElement||document.body);}else if(!initialHash.startsWith('#archive?'))history.replaceState(null,'',location.pathname+location.search+initialHash);
  }
  applyLocation();window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#archive?'))applyLocation();});
 }).catch(()=>{$('#catalogue').innerHTML='<div class="empty">The archive could not load. Please refresh the page.</div>';});
