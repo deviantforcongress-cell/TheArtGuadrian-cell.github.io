@@ -11,9 +11,6 @@ const series={
 };
 const seriesImages={
  'Poof Dirt Curse':{src:'assets/article-009-01.webp',alt:'Jaye B.’s artwork from The Poof Dirt Curse: Sodium Polyacyrlate II',credit:'Artwork by Jaye B.'},
- 'Fallen Angel ICU':{src:'assets/series-fallen-angel-icu.webp',alt:'Illustration of a feather beside a hospital monitor',credit:'AI illustration'},
- 'Excarnation Destination':{src:'assets/series-excarnation-destination.webp',alt:'Illustration of a desert road leading to a luminous doorway',credit:'AI illustration'},
- 'California Portraitures':{src:'assets/series-california-portraitures.webp',alt:'Illustration of three silhouette portraits against California hills',credit:'AI illustration'}
 };
 const oldestFirst=(a,b)=>a.date.localeCompare(b.date)||a.i-b.i;
 const seriesPath=name=>'#archive?'+new URLSearchParams({view:'topic',series:name,order:'oldest'});
@@ -72,7 +69,7 @@ function guardianFeature(p){
 }
 fetch('catalogue.json?v=5').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
- $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><a class="guardian-series-art" href="${esc(seriesPath(name))}" data-series="${esc(name)}" aria-label="Browse ${esc(name)}"><img src="${esc(seriesImages[name].src)}" alt="${esc(seriesImages[name].alt)}" loading="lazy"></a><p class="series-art-credit">${esc(seriesImages[name].credit)}</p><h3><a href="${esc(seriesPath(name))}" data-series="${esc(name)}">${esc(name)}</a></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
+ $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>`<article class="series-card guardian-series-card"><a class="guardian-series-art" href="${esc(seriesPath(name))}" data-series="${esc(name)}" aria-label="Browse ${esc(name)}">${seriesImages[name]?`<img src="${esc(seriesImages[name].src)}" alt="${esc(seriesImages[name].alt)}" loading="lazy">`:tile(name,false)}</a>${seriesImages[name]?`<p class="series-art-credit">${esc(seriesImages[name].credit)}</p>`:''}<h3><a href="${esc(seriesPath(name))}" data-series="${esc(name)}">${esc(name)}</a></h3><p>${esc(s.detail)}</p><span class="series-meta">${posts.filter(p=>p.group===name).length} entries</span></article>`).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');
  function applyLocation(){const part=location.hash.startsWith('#archive?')?location.hash.split('?')[1]:null;if(part){const q=new URLSearchParams(part);state.view=q.get('view')==='date'?'date':'topic';state.group=groupOrder.includes(q.get('series'))?q.get('series'):'';state.order=q.has('order')?(q.get('order')==='oldest'?'oldest':'newest'):(series[state.group]?'oldest':'newest');state.q=q.get('q')||'';state.availability=['all','public','locked'].includes(q.get('availability'))?q.get('availability'):'all';state.page=Math.max(1,Number(q.get('page'))||1);}
  $('#search').value=state.q;$('#group').value=state.group;$('#order').value=state.order;$('#availability').value=state.availability;
