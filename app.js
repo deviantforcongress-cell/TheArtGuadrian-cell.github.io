@@ -83,8 +83,9 @@ for(const k of ['group','order','availability'])$('#'+k).addEventListener('chang
 $('#search').addEventListener('input',e=>{state.q=e.target.value;state.page=1;render();});
 $('#clear').onclick=()=>{state={view:state.view,group:'',order:'newest',availability:'all',q:'',page:1};$('#search').value='';$('#group').value='';$('#order').value='newest';$('#availability').value='all';render();};
 for(const [button,change] of [['previous',-1],['next',1]])$('#'+button).onclick=()=>{state.page+=change;render();$('#archive').scrollIntoView({behavior:motionPaused()?'instant':'smooth'});};
-$('#motion').onclick=()=>{const paused=document.body.classList.toggle('paused');$('#motion').textContent=paused?'Play motion':'Pause motion';$('#motion').setAttribute('aria-pressed',paused);try{localStorage.setItem('jb-motion-paused',String(paused));}catch{}};
-try{if(localStorage.getItem('jb-motion-paused')==='true'){$('#motion').click();}}catch{}
+const motionButton=$('#motion');
+if(motionButton){motionButton.onclick=()=>{const paused=document.body.classList.toggle('paused');motionButton.textContent=paused?'Play motion':'Pause motion';motionButton.setAttribute('aria-pressed',paused);try{localStorage.setItem('jb-motion-paused',String(paused));}catch{}};}
+try{if(localStorage.getItem('jb-motion-paused')==='true'){if(motionButton)motionButton.click();else document.body.classList.add('paused');}}catch{}
 const featuredIds=[4,24,90,149,196];
 function guardianFeature(p){
  const label=esc(p.featureLabel);
