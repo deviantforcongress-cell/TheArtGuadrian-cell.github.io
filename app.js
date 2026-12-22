@@ -42,7 +42,7 @@ function seriesCard(name,info){
   <a class="shelf-cta" href="${esc(url)}" data-series="${esc(name)}">Browse in reading order <span aria-hidden="true">→</span></a>
  </article>`;
 }
-const groupOrder=[...Object.keys(series),'Desert, wildlife & travel','Art, books & music','Journals & encounters','Personal essays & compassion','Standalone fiction & satire','AI & creative technology','Faith, dreams & spiritual criticism','Politics, media & social commentary'];
+const groupOrder=[...Object.keys(series),'Desert, wildlife & travel','Art, books & music','Journals & encounters','Personal essays & compassion','Eulogies & remembrances','Standalone fiction & satire','AI & creative technology','Faith, dreams & spiritual criticism','Politics, media & social commentary'];
 let posts=[],state={view:'topic',group:'',order:'newest',availability:'all',q:'',page:1},currentList=[],readerId=null,readerQueue=[],lastTrigger=null;
 const pageSize=20;
 function dateLabel(s){return new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
@@ -96,7 +96,7 @@ function guardianFeature(p){
  <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a></div>
  </article>`;
 }
-fetch('catalogue.json?v=11').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
+fetch('catalogue.json?v=12').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
  $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>seriesCard(name,s)).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');

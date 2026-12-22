@@ -2449,5 +2449,69 @@
     ],
     "originalImage": "assets/article-196-01.webp",
     "featureLabel": "Personal essay"
+  },
+  {
+    "i": 199,
+    "date": "2026-12-22",
+    "title": "A Eulogy Serenade",
+    "status": "P",
+    "group": "Eulogies & remembrances",
+    "url": "https://www.patreon.com/alightallitsown/posts/eulogy-serenade-179064315",
+    "summary": "A remembrance of Amy Elizabeth La Salle, recalling the desert journeys they shared and her generosity toward people and animals.",
+    "originalImages": [
+      {
+        "src": "assets/article-199-01.webp",
+        "alt": "Amy Elizabeth LaSalle — photograph accompanying Jaye’s Patreon post"
+      }
+    ],
+    "originalImage": "assets/article-199-01.webp"
+  },
+  {
+    "i": 200,
+    "date": "2026-12-22",
+    "title": "Eulogy Tableau",
+    "status": "P",
+    "group": "Eulogies & remembrances",
+    "url": "https://www.patreon.com/alightallitsown/posts/eulogy-tableau-179069420",
+    "summary": "Jaye remembers his father, Dr. Leslie Allen Beldo, through his intellectual curiosity, quiet generosity and family life. Originally dated November 26, 2012.",
+    "originalImages": [
+      {
+        "src": "assets/article-200-01.webp",
+        "alt": "Dr. L.A. Beldo — photograph accompanying Jaye’s Patreon post"
+      }
+    ],
+    "originalImage": "assets/article-200-01.webp"
+  },
+  {
+    "i": 201,
+    "date": "2026-12-22",
+    "title": "A Photographic Elysium",
+    "status": "P",
+    "group": "Eulogies & remembrances",
+    "url": "https://www.patreon.com/alightallitsown/posts/photographic-179060677",
+    "summary": "A tribute to photographer and longtime friend Brian D. Garrity, with memories of their musical and creative collaborations and his work documenting the punk scene.",
+    "originalImages": [
+      {
+        "src": "assets/article-201-01.webp",
+        "alt": "Brian D. Garrity — photograph accompanying Jaye’s Patreon post"
+      }
+    ],
+    "originalImage": "assets/article-201-01.webp"
+  },
+  {
+    "i": 202,
+    "date": "2026-12-22",
+    "title": "A High Sierras Eulogy",
+    "status": "P",
+    "group": "Eulogies & remembrances",
+    "url": "https://www.patreon.com/alightallitsown/posts/high-sierras-179061920?pr=true&tse=true",
+    "summary": "A remembrance of Keaven Van Lom, a thoughtful friend near Lake Tahoe, and a small personal memorial in the desert. The piece carries a 2018 copyright date.",
+    "originalImages": [
+      {
+        "src": "assets/article-202-01.webp",
+        "alt": "Keaven Van Lom — photograph accompanying Jaye’s Patreon post"
+      }
+    ],
+    "originalImage": "assets/article-202-01.webp"
   }
 ]
