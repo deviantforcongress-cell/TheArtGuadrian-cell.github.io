@@ -1,5 +1,37 @@
 [
   {
+    "i": 198,
+    "date": "2026-12-21",
+    "title": "Contemporary Iconographies: Aribert Munzer",
+    "status": "P",
+    "group": "Art, books & music",
+    "url": "https://www.patreon.com/alightallitsown/posts/contemporary-178987709?utm_medium=clipboard_copy&utm_source=copyLink&utm_campaign=postshare_creator&utm_content=join_link",
+    "summary": "Jaye remembers Minneapolis painter Aribert Munzner and considers the connections between art, physics and cosmology through the artist’s Genesis series.",
+    "originalImages": [
+      {
+        "src": "assets/contemporary-munzner.svg",
+        "alt": "Genesis #5 — artwork © Aribert Munzner"
+      }
+    ],
+    "originalImage": "assets/contemporary-munzner.svg"
+  },
+  {
+    "i": 197,
+    "date": "2026-12-21",
+    "title": "Contemporary Iconographies: Mark D. Roberts",
+    "status": "P",
+    "group": "Art, books & music",
+    "url": "https://www.patreon.com/alightallitsown/posts/contemporary-d-178984980?pr=true&tse=true",
+    "summary": "A 2016 Art Guardian review revisited in remembrance of Minneapolis photographer Mark D. Roberts. Jaye reflects on the artist’s chemigrams, reconstructed musical manuscripts, and evocative photography.",
+    "originalImages": [
+      {
+        "src": "assets/contemporary-roberts.svg",
+        "alt": "Chemigrams: The Vanished Series — artwork © Mark D. Roberts"
+      }
+    ],
+    "originalImage": "assets/contemporary-roberts.svg"
+  },
+  {
     "i": 0,
     "date": "2026-11-17",
     "title": "Jaye B. Update 11-17-26",
