@@ -96,7 +96,7 @@ function guardianFeature(p){
  <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a></div>
  </article>`;
 }
-fetch('catalogue.json?v=12').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
+fetch('catalogue.json?v=13').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
  posts=data;for(const name of groupOrder){const n=posts.filter(p=>p.group===name).length;$('#group').insertAdjacentHTML('beforeend',`<option value="${esc(name)}">${esc(name)} (${n})</option>`);}
  $('#series-grid').innerHTML=Object.entries(series).map(([name,s])=>seriesCard(name,s)).join('');
  $('#guardian-featured-grid').innerHTML=featuredIds.map(i=>posts.find(p=>p.i===i&&p.status==='P')).filter(Boolean).map(guardianFeature).join('');
