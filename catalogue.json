@@ -1,5 +1,37 @@
 [
   {
+    "i": 205,
+    "date": "2026-12-23",
+    "title": "A Millennial Decimation",
+    "status": "P",
+    "group": "Art, books & music",
+    "url": "https://www.patreon.com/alightallitsown/posts/millennial-179168540",
+    "summary": "Originally dated October 5, 2017, this piece begins with the closing of Bishop’s Mountain Light Gallery, then imagines a science-fiction future for displaced artists and reflects on creative resilience.",
+    "originalImages": [
+      {
+        "src": "assets/millennial-decimation-source.svg",
+        "alt": "Gallery interior from Jaye’s A Millennial Decimation post"
+      }
+    ],
+    "originalImage": "assets/millennial-decimation-source.svg"
+  },
+  {
+    "i": 204,
+    "date": "2026-12-22",
+    "title": "The Poof Dirt Curse: A Loathed Branch",
+    "status": "P",
+    "group": "Poof Dirt Curse",
+    "url": "https://www.patreon.com/alightallitsown/posts/poof-dirt-curse-178864292",
+    "summary": "In a surreal fictional chapter, Mama discovers Lucifer transformed into an outdated karaoke machine in a dive bar, and a desperate queue of performers awaits its turn. Jaye mixes religious imagery, music-industry satire and speculative technology.",
+    "originalImages": [
+      {
+        "src": "assets/loathed-branch-source.svg",
+        "alt": "Original illustration accompanying Jaye’s A Loathed Branch"
+      }
+    ],
+    "originalImage": "assets/loathed-branch-source.svg"
+  },
+  {
     "i": 203,
     "date": "2026-12-23",
     "title": "Means to an Endarchy: Inside the Fifth Annual Festival of the Swamps",
@@ -965,7 +997,7 @@
     "date": "2024-11-30",
     "title": "An Unkindness of Ravens",
     "status": "P",
-    "group": "Desert, wildlife & travel",
+    "group": "Eulogies & remembrances",
     "url": "https://www.patreon.com/alightallitsown/posts/unkindness-of-117028996",
     "summary": "A eulogy for Gary McCracken recalls meals, desert journeys, bird knowledge, humor and his dog Lily. A gathering of ravens becomes Jaye’s closing image of companionship after loss; the post also links a musical tribute.",
     "originalImages": [
