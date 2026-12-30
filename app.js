@@ -70,7 +70,7 @@ function openStory(id,trigger){const p=posts.find(p=>p.i===id);if(!p)return;if(t
  const originals=p.originalImages||[];
  const original=originals.length>1?`<section class="article-gallery" aria-label="Original article images"><h3>More images from this article</h3><div class="article-gallery-grid">${originals.slice(1).map(im=>`<figure><a class="original-image-link" href="${esc(im.src)}" target="_blank" rel="noopener" aria-label="Open full image: ${esc(im.alt)}"><span class="original-image-frame"><img loading="lazy" src="${esc(im.src)}" alt="${esc(im.alt)}"></span></a>${im.alt&&!im.alt.startsWith('Original image accompanying')?`<figcaption>${esc(im.alt)}</figcaption>`:''}</figure>`).join('')}</div><p class="quiet">Select an image to view it at full size.</p></section>`:'';
  const image=articleImage(p)?`<a class="reader-main-image original-image-link" href="${esc(articleImage(p))}" target="_blank" rel="noopener" aria-label="Open full image for ${esc(p.title)}"><img src="${esc(articleImage(p))}" alt="${esc(articleAlt(p))}"></a>`:'';
- $('#reader-content').innerHTML=`<div class="reader-top${image?'':' reader-text-only'}">${image}<div><p class="eyebrow">${esc(p.group)}</p><h2 id="reader-title">${esc(p.title)}</h2><p class="story-meta">${dateLabel(p.date)}${p.status==='L'?' · Members only':''}</p></div></div><div class="reader-body">${p.status==='P'&&p.summary?`<p class="context">About this piece</p><p>${esc(p.summary)}</p>`:''}<a class="primary" href="${esc(p.url)}" target="_blank" rel="noopener">${p.status==='P'?'Read the original on Patreon':'View on Patreon'}</a>${original}</div>`;
+ $('#reader-content').innerHTML=`<div class="reader-top${image?'':' reader-text-only'}">${image}<div><p class="eyebrow">${esc(p.group)}</p><h2 id="reader-title">${esc(p.title)}</h2><p class="story-meta">${dateLabel(p.date)}${p.status==='L'?' · Members only':''}</p></div></div><div class="reader-body">${p.status==='P'&&p.summary?`<p class="context">About this piece</p><p>${esc(p.summary)}</p>`:''}<a class="primary" href="${esc(p.url)}" target="_blank" rel="noopener">${p.status==='P'?'Read the original on Patreon':'View on Patreon'}</a>${artistLink(p)}${original}</div>`;
  if(!$('#reader').open){$('#reader').showModal();document.body.classList.add('modal-open');}$('#reader').scrollTop=0;
 }
 function closeReader(){if($('#reader').open)$('#reader').close();document.body.classList.remove('modal-open');lastTrigger?.focus({preventScroll:true});}
@@ -87,13 +87,16 @@ const motionButton=$('#motion');
 if(motionButton){motionButton.onclick=()=>{const paused=document.body.classList.toggle('paused');motionButton.textContent=paused?'Play motion':'Pause motion';motionButton.setAttribute('aria-pressed',paused);try{localStorage.setItem('jb-motion-paused',String(paused));}catch{}};}
 try{if(localStorage.getItem('jb-motion-paused')==='true'){if(motionButton)motionButton.click();else document.body.classList.add('paused');}}catch{}
 const featuredIds=[4,24,90,149,196];
+function artistLink(p){
+ return p.i===24 ? '<p><a class="text-link" href="https://paintyogayogi.com/">Explore Queen James’s artwork at Paint Yoga Yogi</a></p>' : '';
+}
 function guardianFeature(p){
  const label=esc(p.featureLabel);
  return `<article class="guardian-feature-card">
  ${thumb(p,'guardian-feature-art')}
  <div class="guardian-feature-copy"><p class="guardian-feature-label">${label}</p><h3><button data-story="${p.i}">${esc(p.title)}</button></h3>
  <p>${esc(p.summary)}</p>
- <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a></div>
+ <a class="guardian-read" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="Read ${esc(p.title)} on Patreon">Read on Patreon</a>${artistLink(p)}</div>
  </article>`;
 }
 fetch('catalogue.json?v=15').then(r=>{if(!r.ok)throw Error('Archive failed to load');return r.json();}).then(data=>{
